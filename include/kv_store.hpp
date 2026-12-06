@@ -2,6 +2,7 @@
 
 #include <cstdint>
 #include <filesystem>
+#include <mutex>
 #include <optional>
 #include <string>
 #include <unordered_map>
@@ -29,6 +30,7 @@ private:
 
     int fd_ = -1;
     std::filesystem::path path_;
+    mutable std::mutex mutex_;
     std::unordered_map<std::string, std::string> values_;
 };
 
